@@ -1,0 +1,16 @@
+.env
+node_modules/
+*.dump
+*.backup
+*.tmp
+*.log
+WorkTrial.html
+
+runtime.local.txt
+runtime/
+*.gguf
+.env.*
+*.key
+*.pem
+AI_Agent_Coding_Practical_Playbook_Vietnamese.md
+.c2cignore

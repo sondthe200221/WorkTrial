@@ -1,0 +1,49 @@
+{
+  "analyst2": {
+    "known": "2035",
+    "ontime": "1749",
+    "pending": "5",
+    "rate": "85.95",
+    "best": "85.98",
+    "decision": "Báo động nội bộ, tiếp tục xác minh",
+    "memo": "Lan và phòng mua hàng lưu ý, sau đối soát 35 đơn, tỷ lệ tuần 2 đổi từ 86,2% xuống 85,95%. Nếu cả 5 đơn còn thiếu đều đúng hẹn cũng chỉ đạt 85,98%, dưới mức khẩn dù hiển thị một số lẻ là 86,0%. Kích hoạt cảnh báo, nhờ Minh chốt trước 15 giờ. Mua hàng xác minh hợp đồng trước khi xử lý."
+  },
+  "ba2": {
+    "rule": "Chọn chính sách theo lúc tạo và nhóm dịch vụ",
+    "c1": "Cho hủy theo quy tắc cũ",
+    "c2": "Cho hủy theo quy tắc mới",
+    "c3": "Từ chối vì quá giờ",
+    "c4": "Từ chối vì trạng thái kho",
+    "c5": "Tách trường hợp này, xin chủ sản phẩm duyệt quy tắc trước khi mở",
+    "memo": "C1 tạo trước 10 giờ, xác nhận trong 30 phút và kho còn chờ nên hủy thành công và tạo một lệnh hoàn. Gửi lại cùng mã không thêm lệnh. C3 tạo sau mốc, đến giây 601 thì giữ nguyên đơn và không hoàn. Đề nghị Mai chốt C5 trước khi mở nhóm thiếu dịch vụ."
+  },
+  "qa2": {
+    "a": "45000",
+    "b1": "0",
+    "b2": "20000",
+    "c": "45000",
+    "loss": "25000",
+    "scope": "Chỉ phát hiện sai khi đổi từ Tiêu chuẩn đã miễn phí sang Hỏa tốc trong cùng giỏ ở các ca đã thử",
+    "release": "Giữ RC3 và mở lỗi chuyển phương thức",
+    "memo": "Trên RC3, giỏ mới 300.000 đ tính Tiêu chuẩn rồi chuyển sang Hỏa tốc cùng giỏ. Lần đầu hiện 20.000 thay vì 45.000. Chọn thẳng Hỏa tốc trên giỏ khác thì đúng, chuỗi ở 299.999 cũng đúng. Giữ bản, kiểm tra tiền thực thu và thử lại cả hai chiều ở bản sau."
+  },
+  "marketing2": {
+    "a": "150",
+    "b": "120",
+    "pct": "20",
+    "excluded": "1800",
+    "wait": "48",
+    "meaning": "Có tín hiệu tốt ở lô đã chốt, chưa chứng minh quan hệ nhân quả",
+    "action": "Giữ trần, chờ lô cuối và kiểm tra độ cân bằng hai nhóm",
+    "memo": "Giữ mức chi như lần trước. Lô đã chốt cho B rẻ hơn A 20% nhưng chỉ có 15 so với 12 khách. Nếu gộp cả phần chưa đủ 72 giờ thì chi B cao mà khách chưa được gọi hết. Nhờ Như đối soát lại thứ Bảy 9 giờ, Thảo xem phân bổ thiết bị và ngưỡng 20 khách mỗi nhóm."
+  },
+  "operations2": {
+    "count": "3",
+    "first": "K02",
+    "second": "K03",
+    "orders": "D02,D04",
+    "remaining": "K05",
+    "route": "Gửi điều phối hãng vận chuyển để cập nhật giờ, CSKH theo dõi",
+    "memo": "Hà nhận tiếp K05/D06 lúc có lượt. K01 đã trao đổi lúc 15:25, không gọi thêm. Điều phối hãng xin giờ mới cho D01, Hà kiểm tra lại lúc 16 giờ. Chưa hẹn giờ giao với khách."
+  }
+}

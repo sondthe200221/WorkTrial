@@ -1,0 +1,12 @@
+*
+!*.js
+!*.mjs
+!*.css
+!index.html
+!lab.html
+!operations.html
+!package*.json
+!LICENSE-sql.js.txt
+!adapters/
+!roles/
+!dist/

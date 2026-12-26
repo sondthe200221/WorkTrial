@@ -1,0 +1,12 @@
+{
+  "search": "120",
+  "social": "200",
+  "move": "Tăng Tìm kiếm, giảm Mạng xã hội",
+  "s": "4200",
+  "m": "1800",
+  "forecast": "44",
+  "note": "Chi phí Tìm kiếm 120 nghìn thấp hơn mức 200 nghìn của mạng xã hội. Mở rộng tệp có thể làm chi phí tăng.",
+  "newcost": "200",
+  "action": "Tạm dừng tăng ngân sách, kiểm tra truy vấn và chất lượng khách với Sales",
+  "experiment": "Thử loại truy vấn ngoài nhu cầu, giữ cùng mức chi và trang đích cho hai nhóm trong 7 ngày, so chi phí khách đủ chuẩn sau 72 giờ."
+}

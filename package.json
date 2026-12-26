@@ -1,0 +1,21 @@
+{
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "test:properties": "node --test --test-concurrency=1 tests/core.property.mjs tests/access.property.mjs tests/practice.property.cjs tests/python-tasks.cjs tests/skill-tasks.cjs tests/recovery.property.cjs tests/interview-bank.cjs tests/paths.cjs tests/lab-projects.cjs tests/python-more.cjs tests/sql-more.cjs tests/skill-more.cjs tests/interview-more.cjs tests/field-cases.cjs tests/resource-access.cjs tests/profile-budget.cjs",
+    "test:formal": "node tests/formal.mjs",
+    "test:ui": "node build-data.mjs WorkTrial.html && node tests/ui.property.cjs && node tests/sync.property.cjs && node tests/skills.cjs WorkTrial.html && node tests/labspace.cjs WorkTrial.html && node tests/interview.cjs WorkTrial.html && node tests/lab.cjs WorkTrial.html && node tests/team.cjs && node tests/incidents.cjs WorkTrial.html",
+    "test": "node --test tests/engine.test.mjs tests/server.test.mjs tests/platform.test.mjs tests/followups.test.mjs tests/database.test.mjs tests/db-admin.test.mjs",
+    "load": "node tests/load-class.mjs 4",
+    "build": "node build-data.mjs",
+    "build:classic": "node build-offline.mjs WorkTrial-Classic.html"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "fast-check": "4.11.1",
+    "skulpt": "1.2.0",
+    "z3-solver": "4.16.0"
+  }
+}

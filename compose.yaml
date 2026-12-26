@@ -1,0 +1,70 @@
+name: worktrial
+services:
+  db:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: worktrial
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run configure.mjs}
+      POSTGRES_INITDB_ARGS: --encoding=UTF8
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [private]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "worktrial"]
+      interval: 5s
+      timeout: 4s
+      retries: 24
+  setup:
+    build: .
+    command: ["node", "bootstrap.mjs"]
+    environment:
+      APP_PASSWORD: ${APP_PASSWORD:?run configure.mjs}
+      WORKTRIAL_DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@db/worktrial
+    networks: [private]
+    depends_on:
+      db:
+        condition: service_healthy
+  app:
+    build: .
+    restart: unless-stopped
+    init: true
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 35s
+    environment:
+      WORKTRIAL_DATABASE_URL: postgresql://wt_app:${APP_PASSWORD}@db/worktrial
+      WORKTRIAL_INVITE: ${WORKTRIAL_INVITE:?run configure.mjs}
+      WORKTRIAL_CONTAINER: "1"
+      WORKTRIAL_ORIGIN: https://${WORKTRIAL_DOMAIN:?run configure.mjs}
+    networks: [private, proxy]
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:4173/readyz',{headers:{host:new URL(process.env.WORKTRIAL_ORIGIN).host}},res=>process.exit(res.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+  edge:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      WORKTRIAL_DOMAIN: ${WORKTRIAL_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    networks: [proxy]
+networks:
+  private:
+    internal: true
+  proxy: {}
+volumes:
+  pgdata: {}
+  caddydata: {}
+  caddyconfig: {}

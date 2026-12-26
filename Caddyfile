@@ -1,0 +1,8 @@
+{$WORKTRIAL_DOMAIN} {
+  header {
+    Referrer-Policy no-referrer
+    Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    -Server
+  }
+  reverse_proxy app:4173
+}

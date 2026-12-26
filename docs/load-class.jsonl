@@ -1,0 +1,11 @@
+{"socketsPerUser":4,"node":"v20.19.3","os":"win32","cpu":"Intel(R) Core(TM) i5-14500","threads":20,"ramGiB":31.77,"time":"2026-12-19T09:46:45.757Z"}
+{"name":"register","users":100,"req":100,"errors":0,"seconds":4.21,"rps":23.78,"rx":1990,"tx":10990,"userP50":2498.36,"userP95":4171.7,"userMax":4194.56,"reqP50":2498.36,"reqP95":4171.7,"reqMax":4194.55}
+{"name":"login","users":100,"req":100,"errors":0,"seconds":4.09,"rps":24.46,"rx":1990,"tx":10990,"userP50":2143.2,"userP95":3918.42,"userMax":4081.27,"reqP50":2143.19,"reqP95":3918.41,"reqMax":4081.27}
+{"rawPageBytes":108918,"rawSqlBytes":1360988}
+{"name":"page","users":100,"req":100,"errors":0,"seconds":0.06,"rps":1706.97,"rx":3672600,"tx":0,"userP50":33.62,"userP95":53.41,"userMax":55.39,"reqP50":33.62,"reqP95":53.41,"reqMax":55.39}
+{"name":"load","users":100,"req":1100,"errors":0,"seconds":0.24,"rps":4531.66,"rx":26990,"tx":0,"userP50":238.74,"userP95":238.98,"userMax":239.02,"reqP50":40.29,"reqP95":71.14,"reqMax":94.62}
+{"name":"sql","users":100,"req":100,"errors":0,"seconds":0.45,"rps":223.15,"rx":45637900,"tx":0,"userP50":254.41,"userP95":426.26,"userMax":445.77,"reqP50":254.41,"reqP95":426.26,"reqMax":445.77}
+{"name":"draft","users":100,"req":500,"errors":0,"seconds":0.93,"rps":537.41,"rx":6500,"tx":566950,"userP50":854.45,"userP95":919.07,"userMax":926.96,"reqP50":173.96,"reqP95":204.16,"reqMax":217.81}
+{"name":"submit","users":100,"req":100,"errors":0,"seconds":0.24,"rps":424.36,"rx":1300,"tx":228870,"userP50":152.7,"userP95":230.94,"userMax":232.19,"reqP50":152.7,"reqP95":230.94,"reqMax":232.19}
+{"name":"verify","users":100,"req":1100,"errors":0,"seconds":0.15,"rps":7314.25,"rx":253360,"tx":0,"userP50":146.27,"userP95":148.28,"userMax":148.29,"reqP50":26.13,"reqP95":35.26,"reqMax":56.21}
+{"totalRequests":3200,"verified":100,"errors":0}

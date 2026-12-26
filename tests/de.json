@@ -1,0 +1,33 @@
+[
+  {
+    "query": "WITH landing AS (\n  SELECT * FROM order_cdc WHERE arrived_at < '2026-11-18 07:00:00'\n), ranked AS (\n  SELECT *,\n    ROW_NUMBER() OVER (PARTITION BY shop, order_id ORDER BY seq DESC, offset_no DESC) AS src_rank,\n    ROW_NUMBER() OVER (PARTITION BY shop, order_id ORDER BY offset_no DESC) AS load_rank\n  FROM landing WHERE order_id IS NOT NULL\n)\nSELECT (SELECT COUNT(*) FROM landing WHERE order_id IS NULL) AS quarantine,\n       COUNT(*)-COUNT(DISTINCT event_id) AS extra_copies,\n       SUM(src_rank=1 AND op='DELETE') AS deletions,\n       SUM(load_rank=1 AND src_rank<>1) AS wrong_versions\nFROM ranked",
+    "values": {
+      "nulls": "3",
+      "retries": "126",
+      "deleted": "54",
+      "wrong": "93",
+      "ticket": "Khánh, giữ cảnh báo trước khi gửi báo cáo. Ở mốc 07:00 có 3 dòng thử cần cách ly và 126 bản sao dư. 54 khóa có phiên bản cuối là xóa. Nếu dùng offset_no thay seq thì chọn sai phiên bản 93 khóa. Cần kiểm tra sổ ở cấp ngày và cửa hàng để xác định ảnh hưởng thật."
+    }
+  },
+  {
+    "query": "WITH ranked AS (\n  SELECT *, ROW_NUMBER() OVER (\n    PARTITION BY shop, order_id ORDER BY seq DESC, offset_no DESC\n  ) AS rn FROM order_cdc\n  WHERE order_id IS NOT NULL AND arrived_at < '2026-11-18 07:00:00'\n), rebuild AS (\n  SELECT order_day,shop,COUNT(*) AS n,SUM(net_vnd) AS v\n  FROM ranked WHERE rn=1 AND op='UPSERT' GROUP BY order_day,shop\n), diff AS (\n  SELECT m.order_day,m.shop,n,v,n-m.orders AS dn,v-m.net_vnd AS dv\n  FROM mart_v18 m JOIN rebuild USING(order_day,shop)\n)\nSELECT *, SUM(n) OVER() AS total_orders,SUM(v) OVER() AS total_vnd,\n       SUM(dv) OVER() AS delta_vnd\nFROM diff ORDER BY order_day,shop",
+    "values": {
+      "orders": "1506",
+      "total": "797238000",
+      "delta": "-13065000",
+      "days": "13,15,17",
+      "plan": "Hạnh, dựng lại trước 07:00 có 1.506 đơn, tổng 797.238.000 đồng, thấp hơn v18 13.065.000 đồng. Ngày 13, 15 và 17/11 đều dừng ở 05:00. Khóa phân vùng, thay nguyên ngày trong bảng tạm với mốc cố định. Kiểm tra cả ba ngày không sửa. Chờ sổ, đổi phiên bản một lần khi đạt và quay về v18 nếu hậu kiểm sai."
+    }
+  },
+  {
+    "query": "WITH input AS (\n  SELECT * FROM order_cdc\n  WHERE order_id IS NOT NULL AND arrived_at < '2026-11-18 07:30:00'\n), copies AS (\n  SELECT 1 AS trial,* FROM input\n  UNION ALL SELECT 2,* FROM input\n  UNION ALL SELECT 2,* FROM input\n), ranked AS (\n  SELECT *, ROW_NUMBER() OVER (\n    PARTITION BY trial,shop,order_id ORDER BY seq DESC, offset_no DESC\n  ) AS rn FROM copies\n), agg AS (\n  SELECT trial,order_day,shop,COUNT(*) AS n,SUM(net_vnd) AS v\n  FROM ranked WHERE rn=1 AND op='UPSERT' GROUP BY trial,order_day,shop\n), checks AS (\n  SELECT c.order_day,c.shop,a.n,a.v,\n         a.n-c.orders AS dn,a.v-c.net_vnd AS dv,\n         a.n IS NOT b.n OR a.v IS NOT b.v AS drift\n  FROM control_0730 c\n  LEFT JOIN agg a ON a.trial=1 AND a.order_day=c.order_day AND a.shop=c.shop\n  LEFT JOIN agg b ON b.trial=2 AND b.order_day=c.order_day AND b.shop=c.shop\n)\nSELECT *,SUM(dv) OVER() AS delta_vnd,\n       SUM(ABS(dv)) OVER() AS abs_delta,\n       SUM(drift) OVER() AS replay_changes\nFROM checks ORDER BY order_day,shop",
+    "values": {
+      "drift": "0",
+      "mismatch": "2",
+      "net": "0",
+      "absolute": "182000",
+      "release": "Giữ bản dựng mới và báo sự cố cho bên sở hữu nguồn",
+      "memo": "Mai và Hà, giữ báo cáo. Ngày 16/11 HN lệch -91.000 đồng và DN +91.000 đồng. Tổng thuần bằng 0, tổng độ lệch tuyệt đối là 182.000 đồng. Thử phát lại không đổi kết quả, chưa kiểm thử ghi thật. Hà trích từng đơn, Mai xác nhận mốc sổ. Tôi sẽ báo lại lúc 07:50."
+    }
+  }
+]

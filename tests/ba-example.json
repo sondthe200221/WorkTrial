@@ -1,0 +1,16 @@
+{
+  "story": "Là chủ đơn đã đăng nhập, tôi muốn tự hủy toàn bộ đơn trước khi kho xử lý để không phải gọi tổng đài.",
+  "actor": "Chủ đơn đã đăng nhập",
+  "start": "Lúc tạo đơn",
+  "seconds": "1800",
+  "stop": "Khi bắt đầu đóng gói",
+  "b01": "Hủy đơn, không tạo yêu cầu hoàn tiền",
+  "b02": "Từ chối hủy, giữ nguyên đơn",
+  "b03": "Từ chối hủy, giữ nguyên đơn",
+  "b04": "Hủy đơn, tạo một yêu cầu hoàn tiền",
+  "b05": "Từ chối hủy, giữ nguyên đơn",
+  "lock": "Kiểm tra lại trên máy chủ ngay khi ghi thay đổi",
+  "duplicate": "Trả kết quả cũ, không tạo thêm lệnh",
+  "pending": "Chờ đối tác xác nhận thời hạn, hiển thị trạng thái chờ",
+  "acceptance": "Cho trước B03 đã thanh toán và kho đã bắt đầu đóng gói, khi khách xác nhận hủy lúc 10:08:03, hệ thống giữ nguyên đơn, báo đã đóng gói và không phát lệnh hoàn. Linh xác nhận thời gian hoàn với đối tác trước khi công bố."
+}

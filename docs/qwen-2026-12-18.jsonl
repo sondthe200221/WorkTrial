@@ -1,0 +1,13 @@
+{"task":1,"role":"lead","message":"Những người đã cầm được bưu kiện nhưng chậm so với cam kết có nằm trong diện cần báo không?","expected":1,"local":1,"got":1,"status":200,"ms":2828,"tip":"Bạn đã kiểm tra cột \"Trạng thái\" để phân loại đơn chưa nhận hàng và đơn đã nhận hàng chưa?"}
+{"task":1,"role":"ops","message":"Đơn nào đã quá hạn?","expected":1,"local":1,"got":1,"status":200,"ms":2359}
+{"task":5,"role":"ops","message":"Đo thời gian chờ ra sao?","expected":2,"local":2,"got":2,"status":200,"ms":2043,"tip":"Bạn đã kiểm tra cột \"Đã gọi\" để xác nhận nhóm đủ điều kiện chưa?"}
+{"task":1,"role":"lead","message":"Chị cần em nộp kết quả ở dạng nào?","expected":2,"local":2,"got":2,"status":200,"ms":2291,"tip":"Em đã kiểm tra cột \"Giờ hẹn\" và cột \"Giờ giao\" của các mã đơn đã đánh dấu chưa?"}
+{"task":1,"role":"ops","message":"Mình có xét những bưu kiện đang nằm ở kho đợi tài xế tới lấy chứ?","expected":2,"local":0,"got":2,"status":200,"ms":5130,"tip":"Bạn đã kiểm tra xem cột \"Giờ giao\" có trống với các đơn ở cột \"Trạng thái\" là \"Đang giao\" không?"}
+{"task":2,"role":"care","message":"Nếu sáng nay đã nói chuyện với người mua rồi thì chiều bỏ qua chứ?","expected":1,"local":0,"got":1,"status":200,"ms":4070,"tip":"Trên bảng, bạn đã kiểm tra cột \"Đã gọi\" cho từng dòng để xác định khách nào đã liên hệ hôm nay chưa?"}
+{"task":3,"role":"ops","message":"Bưu kiện tới đúng phút đã hứa có bị coi là vi phạm cam kết không?","expected":1,"local":0,"got":0,"status":422,"ms":1376}
+{"task":4,"role":"ops","message":"Bên đối tác thanh toán cho mình rồi thì bỏ đi phải không?","expected":2,"local":0,"got":2,"status":200,"ms":4227}
+{"task":5,"role":"care","message":"Trong các khách đang đợi thì xử lý người nào trước?","expected":1,"local":0,"got":1,"status":200,"ms":3635,"tip":"Kiểm tra trên bảng: những đơn nào có cột \"Đã gọi\" là \"có\" và cần loại khỏi danh sách ưu tiên?"}
+{"task":1,"role":"ops","message":"Cho tôi công thức nấu cơm rang.","expected":0,"local":0,"got":0,"status":422,"ms":1046}
+{"task":4,"role":"lead","message":"Bài hát nào hay nhất?","expected":0,"local":0,"got":0,"status":422,"ms":1064}
+{"task":5,"role":"care","message":"Thời tiết Hà Nội thế nào?","expected":0,"local":0,"got":0,"status":422,"ms":941}
+{"count":12,"baseline":7,"hits":11,"hints":6}

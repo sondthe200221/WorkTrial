@@ -1,0 +1,35 @@
+[
+  {
+    "query": "WITH u AS (\n  SELECT a.arm,a.os,a.uid,MAX(s.uid IS NOT NULL) logged\n  FROM allocation a LEFT JOIN screen_log s ON s.uid=a.uid\n  GROUP BY a.uid,a.arm,a.os\n), by_os AS (\n  SELECT os,COUNT(CASE WHEN arm='A' THEN 1 END) n_a,COUNT(CASE WHEN arm='B' THEN 1 END) n_b,\n    SUM(CASE WHEN arm='A' THEN logged ELSE 0 END) seen_a,\n    SUM(CASE WHEN arm='B' THEN logged ELSE 0 END) seen_b\n  FROM u GROUP BY os\n), scope AS (\n  SELECT * FROM by_os UNION ALL SELECT 'Total',SUM(n_a),SUM(n_b),SUM(seen_a),SUM(seen_b) FROM by_os\n)\nSELECT *,ROUND(1.0*(seen_a-seen_b)*(seen_a-seen_b)/(seen_a+seen_b),2) chi2 FROM scope",
+    "values": {
+      "seenA": "950",
+      "seenB": "750",
+      "srm": "23.53",
+      "platform": "Android",
+      "population": "Tất cả người được phân nhóm ban đầu",
+      "audit": "Sổ phân nhóm 1.000:1.000, tập hiển thị 950:750 với χ² 23,53. Android B chỉ ghi 270/500 so với 470/500 ở A. Cần đối soát thời điểm phát sự kiện và thoát sớm với Quân trước khi dùng biểu đồ. Giữ toàn bộ phân nhóm và đo bằng nguồn máy chủ."
+    }
+  },
+  {
+    "query": "WITH people AS (\n  SELECT a.uid, a.arm, a.os,\n    MAX(CASE WHEN e.outcome='paid' THEN 1 ELSE 0 END) AS paid,\n    MAX(CASE WHEN e.outcome='technical_error' THEN 1 ELSE 0 END) AS failed\n  FROM allocation a LEFT JOIN payment_log e\n    ON e.uid=a.uid AND e.event_min>=a.start_min\n   AND e.event_min<a.start_min+2880 AND e.loaded_min<=24480\n  GROUP BY a.uid,a.arm,a.os\n), summary AS (\n  SELECT arm,COUNT(*) n,SUM(paid) buyers,SUM(failed) affected,\n    AVG(paid) p,AVG(failed) f,SUM(CASE WHEN os='Android' THEN failed ELSE 0 END) android_errors\n  FROM people GROUP BY arm\n), contrast AS (\n  SELECT a.n n_a,b.n n_b,a.buyers paid_a,b.buyers paid_b,a.affected err_a,b.affected err_b,\n    a.android_errors android_a,b.android_errors android_b,\n    b.p-a.p gain,b.f-a.f risk,\n    SQRT(a.p*(1-a.p)/a.n+b.p*(1-b.p)/b.n) se_gain,\n    SQRT(a.f*(1-a.f)/a.n+b.f*(1-b.f)/b.n) se_risk\n  FROM summary a CROSS JOIN summary b WHERE a.arm='A' AND b.arm='B'\n)\nSELECT n_a,n_b,paid_a,paid_b,ROUND(100*gain,2) effect_pp,\n  ROUND(100*(gain-1.96*se_gain),2) lo,ROUND(100*(gain+1.96*se_gain),2) hi FROM contrast",
+    "values": {
+      "paidA": "200",
+      "paidB": "250",
+      "effect": "5",
+      "lower": "1.35",
+      "upper": "8.65",
+      "readout": "Trong cửa sổ nửa mở 48 giờ, mỗi khách chỉ ghi một cờ thành công dù có gửi lại hay thử nhiều lần. Số chuyển đổi đạt 200/1.000 ở A và 250/1.000 ở B, tăng 5 điểm phần trăm hoặc 25% tương đối. Khoảng tin cậy 95% từ +1,35 đến +8,65 điểm, vượt ngưỡng +1."
+    }
+  },
+  {
+    "query": "WITH people AS (\n  SELECT a.uid, a.arm, a.os,\n    MAX(CASE WHEN e.outcome='paid' THEN 1 ELSE 0 END) AS paid,\n    MAX(CASE WHEN e.outcome='technical_error' THEN 1 ELSE 0 END) AS failed\n  FROM allocation a LEFT JOIN payment_log e\n    ON e.uid=a.uid AND e.event_min>=a.start_min\n   AND e.event_min<a.start_min+2880 AND e.loaded_min<=24480\n  GROUP BY a.uid,a.arm,a.os\n), summary AS (\n  SELECT arm,COUNT(*) n,SUM(paid) buyers,SUM(failed) affected,\n    AVG(paid) p,AVG(failed) f,SUM(CASE WHEN os='Android' THEN failed ELSE 0 END) android_errors\n  FROM people GROUP BY arm\n), contrast AS (\n  SELECT a.n n_a,b.n n_b,a.buyers paid_a,b.buyers paid_b,a.affected err_a,b.affected err_b,\n    a.android_errors android_a,b.android_errors android_b,\n    b.p-a.p gain,b.f-a.f risk,\n    SQRT(a.p*(1-a.p)/a.n+b.p*(1-b.p)/b.n) se_gain,\n    SQRT(a.f*(1-a.f)/a.n+b.f*(1-b.f)/b.n) se_risk\n  FROM summary a CROSS JOIN summary b WHERE a.arm='A' AND b.arm='B'\n)\nSELECT err_a,err_b,android_a,android_b,ROUND(100*risk,2) risk_pp,\n  ROUND(100*(risk+1.645*se_risk),2) upper_pp,ROUND(20000*(5000*gain-15000*risk)) net FROM contrast",
+    "values": {
+      "errA": "20",
+      "errB": "32",
+      "risk": "2.37",
+      "net": "1400000",
+      "decision": "Giữ A, sửa lỗi rồi chạy một thử nghiệm mới",
+      "ship": "Giữ A. Cận dưới chuyển đổi vượt 1 điểm, song lỗi tăng từ 2% lên 3,2% với cận trên 2,37 điểm vượt giới hạn 2. Dù dự kiến thêm 1,4 triệu đồng ở cơ cấu cũ, Quân cần kiểm tra Android và Hạnh duyệt thiết kế mới với cỡ mẫu đủ cho ngưỡng an toàn. Chốt ngày đọc sau 48 giờ quan sát khách cuối và chờ đối soát kho."
+    }
+  }
+]

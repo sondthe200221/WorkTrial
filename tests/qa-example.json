@@ -1,0 +1,18 @@
+{
+  "below": "299999",
+  "at": "300000",
+  "above": "300001",
+  "lowerFee": "25000",
+  "upperFee": "0",
+  "report": "[RC1] Giao tiêu chuẩn vẫn thu phí khi tiền hàng đạt 300.000 đ. Mở giỏ thử web, chọn RC1 và giao tiêu chuẩn. Nhập 300000 rồi bấm Tính phí giao hàng. Phí hiển thị 25.000 đ thay vì 0 đ theo AC1.",
+  "ac": "AC1",
+  "expected": "0",
+  "actual": "25000",
+  "severity": "Cao · Sai tiền khách phải trả",
+  "fixed": "0",
+  "confirmed": "Đã sửa trên RC2",
+  "expressExpected": "45000",
+  "expressActual": "20000",
+  "ship": "Đề nghị giữ bản RC2 và mở lỗi mới",
+  "note": "Lỗi AC1 đã sửa. RC2 lại thu thiếu 25.000 đ khi giao hỏa tốc cho đơn 300.000 đ theo AC2. Đề nghị giữ bản và mở lỗi mới, kiểm tra lại cả hai phương thức dưới, tại và trên ngưỡng sau sửa."
+}

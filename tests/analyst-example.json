@@ -1,0 +1,15 @@
+{
+  "stale": "2",
+  "known": "2000",
+  "missing": "40",
+  "w1": "92",
+  "w2": "86.2",
+  "delta": "-5.8",
+  "urban": "96",
+  "outer": "82",
+  "fixed": "93.2",
+  "cause": "Tỷ trọng đơn chuyển sang tuyến có tỷ lệ đúng hẹn thấp hơn.",
+  "ceiling": "86.5",
+  "action": "Gửi cả hai góc nhìn, xác minh đơn thiếu giờ và rà soát năng lực tuyến trước khi xử lý đối tác.",
+  "memo": "Chị Lan ơi, tuần 2 đạt 86,2%, giảm 5,8 điểm phần trăm. Nếu giữ cơ cấu tuần 1 thì đạt 93,2%. Hai tuyến đều cải thiện, nhưng tỷ trọng ngoại thành tăng từ 20% lên 70%. Ngay cả khi cả 40 đơn thiếu giờ đều đúng hẹn, tỷ lệ chỉ đạt 86,5%. Đề nghị rà soát năng lực tuyến ngoại thành, nhờ Minh bổ sung giờ giao và mua hàng xác nhận điều khoản trước khi đề xuất phạt."
+}
